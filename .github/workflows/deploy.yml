@@ -14,6 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download the browser chess engine
+        run: |
+          mkdir -p engine
+          curl -fL --retry 3 https://github.com/nmrugg/stockfish.js/releases/download/v19.0.2/stockfish-19-lite-single.js -o engine/stockfish-19-lite-single.js
+          curl -fL --retry 3 https://github.com/nmrugg/stockfish.js/releases/download/v19.0.2/stockfish-19-lite-single.wasm -o engine/stockfish-19-lite-single.wasm
+          curl -fL --retry 3 https://raw.githubusercontent.com/nmrugg/stockfish.js/master/Copying.txt -o engine/Copying.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
